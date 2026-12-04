@@ -1,0 +1,15 @@
+# RocketMQ 互动事件总线配置
+# 默认关闭，未启动 RocketMQ 时互动事件自动降级为 Spring 本地事件，项目仍可正常启动。
+# 启动 RocketMQ 后，设置环境变量：
+#   ROCKETMQ_ENABLED=true
+#   ROCKETMQ_NAME_SERVER=127.0.0.1:9876
+rocketmq:
+  enabled: ${ROCKETMQ_ENABLED:false}
+  name-server: ${ROCKETMQ_NAME_SERVER:}
+  producer:
+    group: ${ROCKETMQ_PRODUCER_GROUP:pai_coding_producer}
+    send-message-timeout: 3000
+    retry-times-when-send-failed: 2
+  interaction:
+    topic: ${ROCKETMQ_INTERACTION_TOPIC:pai_coding_interaction}
+    consumer-group: ${ROCKETMQ_INTERACTION_CONSUMER_GROUP:pai_coding_interaction_consumer}

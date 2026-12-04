@@ -1,0 +1,11 @@
+spring:
+  rabbitmq:
+    host: 127.0.0.1 # 你的虚拟机IP
+    port: 5672 # 端口
+    virtual-host: /pai_coding # 虚拟主机
+    username: <your-value-here>
+    password: <your-value-here>
+    
+
+rabbitmq:
+  switchFlag: false
